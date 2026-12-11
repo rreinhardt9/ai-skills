@@ -40,6 +40,15 @@
       "skills": [
         "./skills/linting-skills"
       ]
+    },
+    {
+      "name": "ctags-navigation",
+      "description": "Use Universal Ctags to jump straight to a definition instead of grepping for it, and to survey existing domain objects before adding a new one",
+      "source": "ctags-navigation",
+      "strict": false,
+      "skills": [
+        "./skills/ctags-navigation"
+      ]
     }
   ]
 }
