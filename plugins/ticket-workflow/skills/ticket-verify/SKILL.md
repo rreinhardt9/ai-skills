@@ -38,8 +38,6 @@ test that passes.
 **Coherence**
 - The implementation follows the Design section's decisions. A contradiction is
   a WARNING. If there is no Design section, mark this not applicable.
-- The code fits the project's conventions and passes the config's
-  `apply_guidance` checks. Deviations are a SUGGESTION.
 
 When you're unsure, choose the lower severity. Every issue needs a specific,
 actionable recommendation, with a `file:line` where possible.
