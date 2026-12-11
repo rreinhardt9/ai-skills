@@ -1,9 +1,19 @@
-# Tools
+# Signals
 
 Commands for gathering signals and checking safety. For Minitest
 projects, [minitest.md](minitest.md) has the equivalents. Use what the project
 already has. Don't add gems to the project just for an audit without asking
 the user.
+
+## Contents
+
+- [rubocop-rspec, forced on](#rubocop-rspec-forced-on)
+- [Example inventory](#example-inventory)
+- [Coverage diff](#coverage-diff)
+- [test-prof](#test-prof)
+- [Mutation testing (optional)](#mutation-testing-optional)
+- [Production usage](#production-usage)
+- [CI history](#ci-history)
 
 ## rubocop-rspec, forced on
 

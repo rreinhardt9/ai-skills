@@ -109,7 +109,7 @@ from a parent class, or included from a module, so say so in the report.
 
 If the project already uses `minitest-reporters`, its `SpecReporter` makes
 the timed runs easier to read, and its JUnit output works for the CI history
-in [tools.md](tools.md). Don't add it just for an audit.
+in [signals.md](signals.md). Don't add it just for an audit.
 
 ## Coverage with parallel workers
 
