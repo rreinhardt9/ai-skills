@@ -1,5 +1,5 @@
 ---
-name: ctags-navigation
+name: navigating-with-ctags
 description: Use Universal Ctags (readtags) to jump straight to a class, module, or method definition instead of grepping for it, and to survey what domain objects already exist in a codebase before adding a new one. Use whenever a tags, .tags, or .ctags file exists at the project root and the task involves finding where something is defined, checking whether a similarly-named class/module already exists, or regenerating a stale tags file. Do not use this for finding callers or usages of a symbol — ctags only indexes definitions.
 compatibility: Requires Universal Ctags installed (`ctags`, `readtags` on PATH) and a generated tags file at the project root.
 license: MIT
@@ -44,7 +44,7 @@ one — that's a bigger decision than a single lookup warrants.
 readtags -t tags ClassOrMethodName        # exact match, case-sensitive
 readtags -t tags -i methodname            # case-insensitive
 readtags -t tags -p PartialName           # prefix match
-readtags -t tags -e ClassOrMethodName     # include kind (and line, if the file has it — see below)
+readtags -t tags -e -n ClassOrMethodName  # include kind and line number (see below)
 ```
 
 A miss prints nothing **and still exits 0** — check for empty output, not a
@@ -59,10 +59,12 @@ the repo tags more than one language (e.g. JS/CSS alongside Ruby).
 
 The third column is a search pattern (e.g.
 `/^class Widget < ApplicationRecord$/`), not a line number, unless the tags
-file was generated with `--fields=+n`. Check which you've got:
+file was generated with `--fields=+n`. Check which you've got — `-e` alone
+never shows a line number even when the file has one, `-n` is required
+alongside it:
 
 ```bash
-readtags -t tags -e ClassOrMethodName
+readtags -t tags -e -n ClassOrMethodName
 ```
 
 - If the output has a `line:N` field, read that file at that offset
@@ -102,8 +104,11 @@ moved or a symbol that's gone. Before relying on a hit for a file you
 suspect has changed recently:
 
 ```bash
-find . -newer tags -name '*.rb' -not -path '*/vendor/*' -not -path '*/node_modules/*'
+find . -newer tags -type f -not -path '*/vendor/*' -not -path '*/node_modules/*'
 ```
+
+Drop the `-type f` filter (or add a `-name` filter back) if you want to
+narrow this to the languages the tags file actually indexes.
 
 Files listed are newer than the tags file — their symbols may not be
 indexed, or may be indexed at stale line numbers. Also distrust it for

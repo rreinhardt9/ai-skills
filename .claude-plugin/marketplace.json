@@ -42,12 +42,12 @@
       ]
     },
     {
-      "name": "ctags-navigation",
+      "name": "navigating-with-ctags",
       "description": "Use Universal Ctags to jump straight to a definition instead of grepping for it, and to survey existing domain objects before adding a new one",
-      "source": "ctags-navigation",
+      "source": "navigating-with-ctags",
       "strict": false,
       "skills": [
-        "./skills/ctags-navigation"
+        "./skills/navigating-with-ctags"
       ]
     }
   ]
