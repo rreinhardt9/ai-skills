@@ -78,7 +78,7 @@ skills/
     SKILL.md                    the workflow, with the approval gate at step 6
     references/
       findings.md               each kind of finding, how to spot it, what to do
-      tools.md                  rubocop --only, coverage, test-prof, mutation testing, CI history
+      signals.md                rubocop --only, coverage, test-prof, mutation testing, CI history
       minitest.md               how each step changes for Minitest
     scripts/
       inventory.rb              flags pending, duplicate, generic, code-word, and stuttering test names

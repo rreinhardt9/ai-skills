@@ -113,7 +113,7 @@ slowest-examples list as a finding until you've seen it in both runs.
 ## 4. Gather signals
 
 These make the audit faster and catch things reading misses. Details and
-commands are in [references/tools.md](references/tools.md).
+commands are in [references/signals.md](references/signals.md).
 
 - **rubocop-rspec with `--only`.** Projects often disable `RSpec/SubjectStub`,
   `RSpec/MessageChain`, `RSpec/AnyInstance`, and `RSpec/PendingWithoutReason`.
