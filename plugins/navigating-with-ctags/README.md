@@ -1,4 +1,4 @@
-# ctags-navigation
+# navigating-with-ctags
 
 Uses [Universal Ctags](https://ctags.io/) to jump straight to a class,
 module, or method definition instead of grepping for it, and to survey
@@ -19,10 +19,10 @@ tags file present? ──> readtags by name/kind ──> confirm freshness ─�
 
 | Skill | When to use it | What it does |
 |---|---|---|
-| `ctags-navigation` | A `tags`/`.tags`/`.ctags` file exists and the task is finding a definition, checking whether a similar class/module already exists, or refreshing a stale tags file | Looks up definitions by name/kind/prefix with `readtags`, explains how to jump straight to the right line, flags when multiple hits mean something (a reopened class, not just ambiguity), and covers staleness checks and regeneration |
+| `navigating-with-ctags` | A `tags`/`.tags`/`.ctags` file exists and the task is finding a definition, checking whether a similar class/module already exists, or refreshing a stale tags file | Looks up definitions by name/kind/prefix with `readtags`, explains how to jump straight to the right line, flags when multiple hits mean something (a reopened class, not just ambiguity), and covers staleness checks and regeneration |
 
 ```bash
-gh skill install rreinhardt9/ai-skills ctags-navigation --agent claude-code --scope user
+gh skill install rreinhardt9/ai-skills navigating-with-ctags --agent claude-code --scope user
 ```
 
 See the [main README](../../README.md#installation) for the other install
@@ -45,13 +45,13 @@ Just work normally - ask to find where something's defined ("where's
 `Widget` defined?", "is there already a presenter for this?") and the
 skill triggers when a tags file is present. When installed as a Claude
 Code plugin, the slash command is namespaced:
-`/ctags-navigation:ctags-navigation`.
+`/navigating-with-ctags:navigating-with-ctags`.
 
 ## Layout
 
 ```
 skills/
-  ctags-navigation/
+  navigating-with-ctags/
     SKILL.md    detection, lookup commands, line-jumping, staleness, regeneration
 ```
 
