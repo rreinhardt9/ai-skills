@@ -30,6 +30,15 @@
       "skills": [
         "./skills/spec-prune"
       ]
+    },
+    {
+      "name": "linting-skills",
+      "description": "Audit a Claude Agent Skill against Anthropic's skill-authoring best practices and report prioritized, actionable findings",
+      "source": "linting-skills",
+      "strict": false,
+      "skills": [
+        "./skills/linting-skills"
+      ]
     }
   ]
 }
