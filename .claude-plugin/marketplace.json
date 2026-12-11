@@ -19,7 +19,8 @@
         "./skills/ticket-explore",
         "./skills/ticket-propose",
         "./skills/ticket-apply",
-        "./skills/ticket-verify"
+        "./skills/ticket-verify",
+        "./skills/ticket-ship"
       ]
     },
     {

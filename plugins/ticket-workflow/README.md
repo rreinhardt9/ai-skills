@@ -14,6 +14,10 @@ explore ──> propose ──> [you review and edit in the tracker] ──> app
           proposed                                              in_progress  in_review ──> done
 ```
 
+`ticket-ship` chains `apply`, a `/code-review` gate, and `verify`'s
+completeness check into that one middle stretch, ending at a draft PR with
+inline comments on the key parts.
+
 - **The ticket is the plan.** It holds the proposal, the acceptance criteria,
   an optional design, and a task checklist. Its checkboxes are the only record
   of progress, so `ticket-apply` can resume in any session.
@@ -31,10 +35,11 @@ explore ──> propose ──> [you review and edit in the tracker] ──> app
 | `ticket-explore` | Thinking an idea through, or rethinking an existing ticket | Acts as a thinking partner. It investigates the code but never writes any, asks one focused question at a time, and keeps decisions separate from open questions. When the idea is solid, it offers to hand off to `ticket-propose`. |
 | `ticket-propose` | Capturing a change as a ticket, or revising one | Writes the ticket from the template, and checks its own draft: every scenario has a task, and the tasks cover the criteria and nothing more. It then creates the ticket in the proposed stage. Run it on an existing ticket for a coherence review across its sections. |
 | `ticket-apply` | Implementing an approved ticket | Checks the ticket is ready, moves it to in progress, creates a branch, and works through the unchecked tasks with tests first, checking each one off in the ticket. It pauses instead of quietly narrowing scope, and proposes plan changes as ticket comments. Best run in a fresh session. |
-| `ticket-verify` | Checking work before review | Reports on completeness (tasks done), correctness (each scenario has a passing test), and coherence (design and conventions followed), with each issue graded CRITICAL, WARNING, or SUGGESTION. With your OK, it then posts the report, opens the PR, and moves the ticket to in review. |
+| `ticket-verify` | Checking work before review | Reports on completeness (tasks done), correctness (each scenario has a passing test), and coherence (design followed), with each issue graded CRITICAL, WARNING, or SUGGESTION. With your OK, it then posts the report, opens the PR, and moves the ticket to in review. |
+| `ticket-ship` | Implementing a ticket all the way to a draft PR in one pass | Chains `ticket-apply`, a `/code-review --fix` gate, and `ticket-verify`'s completeness/correctness check. Any stage finding a CRITICAL issue stops the run. Otherwise it commits, opens a draft PR, and leaves inline comments pointing reviewers at the key parts. |
 
 The skills refer to each other through sibling directories (`../ticket-propose/`,
-`../ticket-setup/`), so **install all five together**. With `gh skill`:
+`../ticket-setup/`), so **install all six together**. With `gh skill`:
 
 ```bash
 gh skill install rreinhardt9/ai-skills ticket-setup --agent claude-code --scope user
@@ -42,6 +47,7 @@ gh skill install rreinhardt9/ai-skills ticket-explore --agent claude-code --scop
 gh skill install rreinhardt9/ai-skills ticket-propose --agent claude-code --scope user
 gh skill install rreinhardt9/ai-skills ticket-apply --agent claude-code --scope user
 gh skill install rreinhardt9/ai-skills ticket-verify --agent claude-code --scope user
+gh skill install rreinhardt9/ai-skills ticket-ship --agent claude-code --scope user
 ```
 
 See the [main README](../../README.md#installation) for the other install paths.
@@ -99,6 +105,12 @@ Each one maps to a status in your tracker.
 /ticket-verify #42                           # report; then PR and move to in review
 ```
 
+Or run apply, review, verify, commit, and the draft PR as one pass:
+
+```
+/ticket-ship #42                             # new session; stops at the first stage with a problem
+```
+
 You can also just describe what you want ("propose this as a ticket"), and the
 agent picks the skill. When installed as a Claude Code plugin, the slash
 commands are namespaced, for example `/ticket-workflow:ticket-apply`.
@@ -121,6 +133,7 @@ skills/
       projects.example.yml  sample config entries
   ticket-apply/SKILL.md
   ticket-verify/SKILL.md
+  ticket-ship/SKILL.md
 ```
 
 The shared files live in `ticket-propose/`, in the `scripts/`, `references/`,
