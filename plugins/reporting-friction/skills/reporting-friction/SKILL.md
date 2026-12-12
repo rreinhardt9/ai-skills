@@ -15,9 +15,6 @@ friction to report; only log what you actually tripped on.
 
 ## Fields
 
-(The `category` and `cost` vocab below is kept in sync with
-`scripts/report_friction.sh` — update both if you change either list.)
-
 - **skill** — name of the skill (or tool) the friction was about, not
   `reporting-friction` itself.
 - **category** — one of:
