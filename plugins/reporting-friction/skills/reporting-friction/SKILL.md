@@ -6,8 +6,8 @@ name: reporting-friction
 
 # Report friction
 
-A proof-of-concept log of friction encountered while using skills, so it can
-be reviewed later instead of silently worked around and forgotten.
+Logs friction encountered while using skills, so it can be reviewed later
+instead of silently worked around and forgotten.
 
 Call this at most once per distinct friction event. If nothing was confusing,
 missing, or worth a workaround, don't call it — don't go looking for
