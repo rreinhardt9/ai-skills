@@ -23,6 +23,7 @@ can be installed several ways from one source:
 | [`spec-prune`](plugins/spec-prune/README.md) | `spec-prune` | Audit a Ruby test suite one user flow at a time, prune what doesn't specify behavior, and check with profiling and a coverage diff that nothing was lost. |
 | [`linting-skills`](plugins/linting-skills/README.md) | `linting-skills` | Audit a Claude Agent Skill against Anthropic's skill-authoring best practices and report prioritized, actionable findings. |
 | [`navigating-with-ctags`](plugins/navigating-with-ctags/README.md) | `navigating-with-ctags` | Use Universal Ctags to jump straight to a definition instead of grepping for it, and to survey existing domain objects before adding a new one. |
+| [`reporting-friction`](plugins/reporting-friction/README.md) | `reporting-friction` | Log friction an agent hits while using another skill or tool, so it can be reviewed later and the skill improved. |
 
 Each plugin's README covers its requirements, setup, and usage. Read it before
 installing, because some plugins need one-time configuration.
