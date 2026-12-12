@@ -12,7 +12,7 @@
     {
       "name": "ticket-workflow",
       "description": "Explore, propose, apply, and verify changes using a project-tracker ticket as the living spec",
-      "source": "ticket-workflow",
+      "source": "./ticket-workflow",
       "strict": false,
       "skills": [
         "./skills/ticket-setup",
@@ -26,7 +26,7 @@
     {
       "name": "spec-prune",
       "description": "Audit and prune an RSpec or Minitest suite one user flow at a time, so the tests read as the app's specification and still prove it",
-      "source": "spec-prune",
+      "source": "./spec-prune",
       "strict": false,
       "skills": [
         "./skills/spec-prune"
@@ -35,7 +35,7 @@
     {
       "name": "linting-skills",
       "description": "Audit a Claude Agent Skill against Anthropic's skill-authoring best practices and report prioritized, actionable findings",
-      "source": "linting-skills",
+      "source": "./linting-skills",
       "strict": false,
       "skills": [
         "./skills/linting-skills"
@@ -44,7 +44,7 @@
     {
       "name": "navigating-with-ctags",
       "description": "Use Universal Ctags to jump straight to a definition instead of grepping for it, and to survey existing domain objects before adding a new one",
-      "source": "navigating-with-ctags",
+      "source": "./navigating-with-ctags",
       "strict": false,
       "skills": [
         "./skills/navigating-with-ctags"
@@ -53,7 +53,7 @@
     {
       "name": "reporting-friction",
       "description": "Log friction encountered while using another skill or tool, so it can be reviewed later and the skill improved",
-      "source": "reporting-friction",
+      "source": "./reporting-friction",
       "strict": false,
       "skills": [
         "./skills/reporting-friction"
