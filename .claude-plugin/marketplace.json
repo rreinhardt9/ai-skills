@@ -49,6 +49,15 @@
       "skills": [
         "./skills/navigating-with-ctags"
       ]
+    },
+    {
+      "name": "reporting-friction",
+      "description": "Log friction encountered while using another skill or tool, so it can be reviewed later and the skill improved",
+      "source": "reporting-friction",
+      "strict": false,
+      "skills": [
+        "./skills/reporting-friction"
+      ]
     }
   ]
 }
