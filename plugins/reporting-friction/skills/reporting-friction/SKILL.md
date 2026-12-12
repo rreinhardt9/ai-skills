@@ -20,12 +20,27 @@ friction to report; only log what you actually tripped on.
 
 - **skill** — name of the skill (or tool) the friction was about, not
   `reporting-friction` itself.
-- **category** — one of: `ambiguous-instruction`, `missing-step`,
-  `wrong-assumption`, `tool-gap`, `contradicts-context`, `too-rigid`,
-  `unclear-trigger`, `too-verbose` (repetitive or longer than needed, costing
-  context without adding value), `buried-info` (the information existed but
-  took too many hops or wasn't surfaced where needed), or `other` (doesn't
-  fit the rest — say why in `summary`).
+- **category** — one of:
+  - `ambiguous-instruction` — what was written allowed more than one
+    reasonable reading, and you had to guess which one was meant.
+  - `missing-step` — something you needed wasn't documented at all, not
+    even ambiguously; you had to figure it out with no guidance.
+  - `wrong-assumption` — the skill assumed something about the project,
+    environment, or current state that turned out to be false.
+  - `tool-gap` — the skill called for a tool, permission, file, or command
+    that wasn't actually available.
+  - `contradicts-context` — the skill's guidance conflicted with the
+    user's own conventions or something else already established, not
+    with a fact about the project itself (that's `wrong-assumption`).
+  - `too-rigid` — a judgment call was pinned to one exact procedure with
+    no room to adapt to what the situation actually needed.
+  - `unclear-trigger` — you weren't sure whether this was even the right
+    skill to reach for, or weren't sure when inside it to stop or continue.
+  - `too-verbose` — repetitive or longer than needed, costing context
+    without adding value.
+  - `buried-info` — the information existed but took too many hops, or
+    wasn't surfaced where it was needed.
+  - `other` — doesn't fit any of the above; say why in `summary`.
 - **cost** — one of: `blocked` (had to stop or ask the user), `workaround`
   (recovered but burned extra steps), `cosmetic` (noticed, didn't slow down).
 - **summary** — one sentence, phrased as a claim about the skill, not a
