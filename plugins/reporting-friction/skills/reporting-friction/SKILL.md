@@ -70,12 +70,9 @@ For example:
   --workaround "Left an empty placeholder test instead of deleting the file."
 ```
 
-The script creates `~/.local/share/skill-friction/<skill>.md` if needed,
-appends a dated entry, and upserts `~/.local/share/skill-friction/INDEX.md`.
-It validates `category` and `cost` against the lists above and exits nonzero
-with a clear message if either is wrong — fix the flag and rerun.
-
-Don't read or edit those files yourself; the script owns their format.
+It validates `category` and `cost` against the lists above and exits
+nonzero with a clear message if either is wrong — fix the flag and rerun.
+Don't read or edit its output yourself; the script owns the format.
 
 ## Return to the task
 
