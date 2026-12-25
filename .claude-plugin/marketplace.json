@@ -58,6 +58,15 @@
       "skills": [
         "./skills/reporting-friction"
       ]
+    },
+    {
+      "name": "commit-message",
+      "description": "Compose a commit message: respect a configured commit.template, otherwise fall back to a generic convention, and note AI assistance with a trailer instead of Co-Authored-By",
+      "source": "./commit-message",
+      "strict": false,
+      "skills": [
+        "./skills/commit-message"
+      ]
     }
   ]
 }
