@@ -1,4 +1,4 @@
-# commit-message
+# writing-commit-messages
 
 Composes the commit message itself: which template wins, how the body
 reads, and how AI assistance gets noted. It doesn't decide whether or when
@@ -17,10 +17,10 @@ commit.template set? ──> follow it exactly
 
 | Skill | When to use it | What it does |
 |---|---|---|
-| `commit-message` | Composing a commit message, after changes are staged | Checks `commit.template` and defers to it if set, otherwise falls back to a generic summary/body convention; asks for *why* over a diff restatement; replaces `Co-Authored-By` with a `Generated-With:` trailer that names the tool, model, and how the change was actually reviewed this session |
+| `writing-commit-messages` | Composing a commit message, after changes are staged | Checks `commit.template` and defers to it if set, otherwise falls back to a generic summary/body convention; asks for *why* over a diff restatement; replaces `Co-Authored-By` with a `Generated-With:` trailer that names the tool, model, and how the change was actually reviewed this session |
 
 ```bash
-gh skill install rreinhardt9/ai-skills commit-message --agent claude-code --scope user
+gh skill install rreinhardt9/ai-skills writing-commit-messages --agent claude-code --scope user
 ```
 
 See the [main README](../../README.md#installation) for the other install
@@ -40,7 +40,7 @@ configure, nothing it asks the user.
 
 ```
 skills/
-  commit-message/
+  writing-commit-messages/
     SKILL.md                    template precedence, body guidance, AI-trailer convention
     references/
       commit-format.md          the generic summary/body fallback, used only when no commit.template is set

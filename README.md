@@ -24,7 +24,7 @@ can be installed several ways from one source:
 | [`linting-skills`](plugins/linting-skills/README.md) | `linting-skills` | Audit a Claude Agent Skill against Anthropic's skill-authoring best practices and report prioritized, actionable findings. |
 | [`navigating-with-ctags`](plugins/navigating-with-ctags/README.md) | `navigating-with-ctags` | Use Universal Ctags to jump straight to a definition instead of grepping for it, and to survey existing domain objects before adding a new one. |
 | [`reporting-friction`](plugins/reporting-friction/README.md) | `reporting-friction` | Log friction an agent hits while using another skill or tool, so it can be reviewed later and the skill improved. |
-| [`commit-message`](plugins/commit-message/README.md) | `commit-message` | Compose a commit message: respect a configured `commit.template`, otherwise fall back to a generic convention, and note AI assistance with a trailer instead of `Co-Authored-By`. |
+| [`writing-commit-messages`](plugins/writing-commit-messages/README.md) | `writing-commit-messages` | Compose a commit message: respect a configured `commit.template`, otherwise fall back to a generic convention, and note AI assistance with a trailer instead of `Co-Authored-By`. |
 
 Each plugin's README covers its requirements, setup, and usage. Read it before
 installing, because some plugins need one-time configuration.

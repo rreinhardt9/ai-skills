@@ -60,12 +60,12 @@
       ]
     },
     {
-      "name": "commit-message",
+      "name": "writing-commit-messages",
       "description": "Compose a commit message: respect a configured commit.template, otherwise fall back to a generic convention, and note AI assistance with a trailer instead of Co-Authored-By",
-      "source": "./commit-message",
+      "source": "./writing-commit-messages",
       "strict": false,
       "skills": [
-        "./skills/commit-message"
+        "./skills/writing-commit-messages"
       ]
     }
   ]

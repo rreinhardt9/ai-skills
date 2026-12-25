@@ -1,10 +1,10 @@
 ---
-name: commit-message
+name: writing-commit-messages
 description: Compose the commit message itself (format, template precedence, AI-assistance trailer) whenever creating a git commit. Use after changes are staged and ready to commit, before writing the message. Does not cover whether/when to commit, staging, or the git command itself.
 license: MIT
 ---
 
-# Commit message
+# Writing commit messages
 
 Shapes the text of a commit message: which template wins, how the body
 reads, and how AI assistance gets noted. It doesn't cover whether or when
@@ -17,15 +17,14 @@ elsewhere.
 git config --get commit.template
 ```
 
-Git resolves repo-local config ahead of global config on its own, so this
-one command already picks up a project's own template ahead of anyone's
-personal global one — no extra logic needed to pick a winner.
+Git resolves repo-local config first, so this single command already picks
+the right template without extra logic.
 
 - **If set**: read that file, strip comment lines (`#...`), and follow its
   structure exactly — section headers, required trailers, whatever it
   asks for. A configured template always wins over the default below.
-- **If unset**: fall back to `references/commit-format.md` — a summary
-  line, blank line, wrapped body, as described there.
+- **If unset**: fall back to [references/commit-format.md](references/commit-format.md)
+  — a summary line, blank line, wrapped body, as described there.
 
 ## 2. Body content
 
