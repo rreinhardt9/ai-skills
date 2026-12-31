@@ -17,7 +17,7 @@ commit.template set? ──> follow it exactly
 
 | Skill | When to use it | What it does |
 |---|---|---|
-| `writing-commit-messages` | Composing a commit message, after changes are staged | Checks `commit.template` and defers to it if set, otherwise falls back to a generic summary/body convention; asks for *why* over a diff restatement; replaces `Co-Authored-By` with a `Generated-With:` trailer naming the tool/model, whether the work was delegated or paired, how much the user had to intervene, and whether the result was accepted or revised |
+| `writing-commit-messages` | Composing a commit message, after changes are staged | Checks `commit.template` and defers to it if set, otherwise falls back to a generic summary/body convention; asks for *why* over a diff restatement; replaces `Co-Authored-By` with a `Generated-With:` trailer naming the tool/model, whether the work was delegated or paired, how much the user had to intervene, and whether the result was accepted or revised; adds a `Session:` trailer pointing at the transcript, when one is available |
 
 ```bash
 gh skill install rreinhardt9/ai-skills writing-commit-messages --agent claude-code --scope user
@@ -63,3 +63,9 @@ skills/
 - **This is a default, not an override.** If a project or a user's own
   instructions specify a different trailer or format, that wins — the
   skill explicitly defers rather than fighting an explicit convention.
+- **The `Session:` trailer is local and machine-scoped, not an audit
+  trail.** In Claude Code it points at a transcript file under
+  `~/.claude/projects/<project>/`, keyed by the session's UUID. It won't
+  resolve from a clone on another machine, and nothing guarantees the
+  transcript still exists later — it's a convenience for revisiting the
+  change from the same machine, not a durable record.

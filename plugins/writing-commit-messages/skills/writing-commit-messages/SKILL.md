@@ -86,3 +86,26 @@ accepted limitation, not something to flag or work around.
 If the project or user's own conventions specify a different trailer or
 format for this, follow that instead — this is a sensible default, not a
 rule to enforce over an explicit one.
+
+## 4. Session pointer
+
+If the agent has a stable session identifier available, add it as its own
+trailer line:
+
+```
+Session: <session-id>
+```
+
+In Claude Code, the running session's ID is the UUID in the scratchpad
+directory path given at the start of the conversation, and it also names
+that session's transcript file under
+`~/.claude/projects/<project>/<session-id>.jsonl`. Revisiting this change
+later — by this agent or another — means locating that commit's trailer,
+then grepping the matching transcript for the actual design conversation
+instead of relying on the compressed commit message alone.
+
+Only add this when a real identifier is available — don't invent one. It's
+a local, machine-scoped pointer, not a portable or durable audit trail: it
+won't resolve from a clone on another machine, and nothing guarantees the
+transcript file still exists later. Grep the transcript for the relevant
+turns rather than reading it whole; these files get large.
