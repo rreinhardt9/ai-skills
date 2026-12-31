@@ -17,7 +17,7 @@ commit.template set? ──> follow it exactly
 
 | Skill | When to use it | What it does |
 |---|---|---|
-| `writing-commit-messages` | Composing a commit message, after changes are staged | Checks `commit.template` and defers to it if set, otherwise falls back to a generic summary/body convention; asks for *why* over a diff restatement; replaces `Co-Authored-By` with a `Generated-With:` trailer that names the tool, model, and how the change was actually reviewed this session |
+| `writing-commit-messages` | Composing a commit message, after changes are staged | Checks `commit.template` and defers to it if set, otherwise falls back to a generic summary/body convention; asks for *why* over a diff restatement; replaces `Co-Authored-By` with a `Generated-With:` trailer naming the tool/model, whether the work was delegated or paired, how much the user had to intervene, and whether the result was accepted or revised |
 
 ```bash
 gh skill install rreinhardt9/ai-skills writing-commit-messages --agent claude-code --scope user
@@ -52,10 +52,14 @@ skills/
   repo-local `git config commit.template` always beats a global one. The
   skill just reads whatever `git config --get commit.template` already
   resolved to.
-- **The AI-assistance status is self-reported and session-scoped.** It
-  reflects what happened in the conversation that produced the commit, not
-  edits made outside it — there's no way to verify that from inside a
+- **The AI-assistance mode/details are self-reported and session-scoped.**
+  They reflect what happened in the conversation that produced the commit,
+  not edits made outside it — there's no way to verify that from inside a
   single session, so don't treat it as an audit trail.
+- **No revision count.** `revised` only says a change was requested, not
+  how many — counting forces an arbitrary call on what counts as "one
+  change," which isn't worth the false precision. Put specifics in the
+  commit body if they're worth recording.
 - **This is a default, not an override.** If a project or a user's own
   instructions specify a different trailer or format, that wins — the
   skill explicitly defers rather than fighting an explicit convention.

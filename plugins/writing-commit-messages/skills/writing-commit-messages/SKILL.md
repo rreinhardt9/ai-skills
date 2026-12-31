@@ -43,17 +43,41 @@ human authorship, which overstates what an AI-assisted commit actually
 is. Use a dedicated trailer instead:
 
 ```
-Generated-With: <tool>/<model-id> (<status>)
+Generated-With: <tool>/<model-id> (<mode>: <details>)
 ```
 
 - `<tool>/<model-id>` — the actual tool and model that ran, not a generic
   placeholder (e.g. `claude-code/claude-sonnet-5`).
-- `<status>` — reflects what happened in *this* session; don't default to
-  one value without checking:
-  - `unreviewed` — the diff was accepted as presented, no revision rounds.
-  - `directed` — the user reviewed and asked for changes before approving.
-  - `co-written` — a substantial share of the diff came from the user's
-    own edits, not generated output.
+- `<mode>` — how the work got done this session; don't default to one
+  value without checking:
+  - `paired` — the user worked alongside the agent on the implementation,
+    back-and-forth as it went. No further detail needed.
+  - `delegated` — the user handed off a ticket or task for the agent to
+    complete end-to-end. Add, in order:
+    1. `autonomous` or `assisted` — did the agent complete it itself,
+       including any of its own review/fix cycles, or did it have to stop
+       and have the user personally resolve something — answer a question
+       it couldn't infer, catch a bug its own checks missed, make a call
+       only the user could make — before it could continue.
+    2. *(autonomous only)* `clean` or `self-corrected` — did an automated
+       gate the agent ran itself (code review, a verification pass, tests)
+       catch and fix something on the way, with no user involvement, or
+       did the first pass clear every gate untouched. This is a first-pass
+       capability signal, independent of whether the user ever got pulled
+       in — worth recording alongside the model name.
+    3. `accepted` or `revised` — did the user take the finished diff as
+       written, or ask for changes after seeing it. Record only which one,
+       not how many changes — a count forces an arbitrary call on what
+       counts as "one change" and isn't worth the false precision.
+
+Examples:
+
+```
+Generated-With: claude-code/claude-sonnet-5 (delegated: autonomous, clean, accepted)
+Generated-With: claude-code/claude-sonnet-5 (delegated: autonomous, self-corrected, revised)
+Generated-With: claude-code/claude-sonnet-5 (delegated: assisted, accepted)
+Generated-With: claude-code/claude-sonnet-5 (paired)
+```
 
 This is a self-reported signal scoped to the current session — it can't
 see edits made outside it (an editor, a later manual pass). That's an
